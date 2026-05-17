@@ -1,6 +1,7 @@
-import type { CodexApprovalRequest } from "../../shared/contracts.js";
-import type { DevCanvasModel, DevEvent } from "../../shared/dev-events.js";
-import { composeDevCanvas } from "./composeDevCanvas.js";
+import type { CodexApprovalRequest, ProjectConfig } from "../../shared/contracts.js";
+import type { DevEvent } from "../../shared/dev-events.js";
+import type { CanvasIntent, GeneratedDevUI } from "../../shared/generated-ui.js";
+import { composeGeneratedDevUI } from "../ui-composer/index.js";
 
 type DevEventInput = Omit<DevEvent, "id" | "createdAt">;
 
@@ -13,7 +14,7 @@ export class DevCanvasStore {
       id: "event-0",
       kind: "task.progress",
       title: "Dev Canvas ready",
-      detail: "Voice, Codex, approvals, diffs, and tests will be rendered as developer UI sections.",
+      detail: "Voice, Codex, approvals, diffs, and tests will be routed through the UI Composer.",
       createdAt: new Date().toISOString(),
       severity: "success"
     }
@@ -36,8 +37,16 @@ export class DevCanvasStore {
     return [...this.events];
   }
 
-  compose(approvals: CodexApprovalRequest[] = []): DevCanvasModel {
-    return composeDevCanvas(this.events, approvals);
+  compose(
+    activeProject: ProjectConfig | null,
+    approvals: CodexApprovalRequest[] = [],
+    requestedIntent: CanvasIntent | null = null
+  ): GeneratedDevUI {
+    return composeGeneratedDevUI({
+      events: this.events,
+      approvals,
+      activeProject,
+      requestedIntent
+    });
   }
 }
-

@@ -1864,10 +1864,46 @@ h2 {
   letter-spacing: 0.18em;
 }
 
-.dev-canvas-grid {
+.dev-canvas-header-actions {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-content: start;
+  justify-items: end;
+  gap: 10px;
+}
+
+.dev-canvas-intents {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 540px;
+}
+
+.dev-canvas-intents button {
+  min-height: 32px;
+  padding: 0 9px;
+  font-size: 10px;
+}
+
+.dev-canvas-intents button.active {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan-glow);
+}
+
+.dev-canvas-generated {
+  display: grid;
+  grid-template-columns: minmax(420px, 1.15fr) minmax(360px, 0.85fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.dev-canvas-primary,
+.dev-canvas-secondary {
+  min-width: 0;
+}
+
+.dev-canvas-secondary {
+  display: grid;
   gap: 14px;
 }
 
@@ -1884,20 +1920,10 @@ h2 {
     inset 0 0 24px rgba(94, 231, 255, 0.04);
 }
 
-.dev-canvas-timeline-panel,
-.dev-canvas-patch-panel {
-  grid-column: span 6;
-}
-
-.dev-canvas-approval-panel,
-.dev-canvas-test-panel,
-.dev-canvas-actions-panel {
-  grid-column: span 2;
-}
-
 .dev-canvas-timeline,
-.dev-canvas-actions-panel ul,
-.dev-canvas-file-list {
+.dev-canvas-file-list,
+.dev-canvas-risk-list,
+.dev-canvas-action-list {
   display: grid;
   gap: 10px;
   margin: 0;
@@ -1926,9 +1952,57 @@ h2 {
 }
 
 .dev-canvas-card p,
-.dev-canvas-actions-panel li {
+.dev-canvas-pr-list li,
+.dev-canvas-failure-list li {
   color: var(--ink-dim);
   line-height: 1.55;
+}
+
+.dev-canvas-project {
+  overflow-wrap: anywhere;
+}
+
+.dev-canvas-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.dev-canvas-stat {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px;
+  background: var(--bg-recess);
+}
+
+.dev-canvas-stat span,
+.dev-canvas-action span {
+  display: block;
+  color: var(--ink-mute);
+  font-family: var(--display);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.dev-canvas-stat strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.dev-canvas-stat[data-tone="good"] strong {
+  color: var(--green);
+}
+
+.dev-canvas-stat[data-tone="warn"] strong {
+  color: var(--amber);
+}
+
+.dev-canvas-stat[data-tone="bad"] strong {
+  color: var(--red);
 }
 
 .dev-canvas-command,
@@ -1971,6 +2045,74 @@ h2 {
   font-weight: 700;
 }
 
+.dev-canvas-raw-diff {
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px;
+  background: rgba(2, 6, 23, 0.5);
+  color: var(--ink-dim);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.dev-canvas-risk-row,
+.dev-canvas-action {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px;
+  background: rgba(2, 6, 23, 0.28);
+}
+
+.dev-canvas-risk-row {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+}
+
+.dev-canvas-risk-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 10px;
+  color: var(--ink-dim);
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.dev-canvas-risk-pill[data-severity="low"] {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.dev-canvas-risk-pill[data-severity="medium"] {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.dev-canvas-risk-pill[data-severity="high"] {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.dev-canvas-pr-list,
+.dev-canvas-failure-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding-left: 18px;
+}
+
 .dev-canvas-error,
 .dev-canvas-loading {
   border: 1px solid var(--line-hot);
@@ -1989,19 +2131,8 @@ h2 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .dev-canvas-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .dev-canvas-timeline-panel,
-  .dev-canvas-patch-panel {
-    grid-column: span 2;
-  }
-
-  .dev-canvas-approval-panel,
-  .dev-canvas-test-panel,
-  .dev-canvas-actions-panel {
-    grid-column: span 1;
+  .dev-canvas-generated {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2028,16 +2159,8 @@ h2 {
     min-height: 480px;
   }
 
-  .dev-canvas-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .dev-canvas-timeline-panel,
-  .dev-canvas-patch-panel,
-  .dev-canvas-approval-panel,
-  .dev-canvas-test-panel,
-  .dev-canvas-actions-panel {
-    grid-column: span 1;
+  .dev-canvas-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2067,6 +2190,10 @@ h2 {
 
   h1 {
     font-size: 24px;
+  }
+
+  .dev-canvas-stat-grid {
+    grid-template-columns: 1fr;
   }
 
   .app-shell::before {

@@ -6,7 +6,7 @@ The intended shape is:
 
 - GPT-Realtime-2 handles low-latency voice conversation and interruption.
 - Codex App Server performs repository investigation, code edits, commands, approvals, and diffs.
-- OpenUI renders the developer-facing state: timelines, approvals, patches, test results, risks, and next actions.
+- The UI Composer chooses the developer-facing screen: overview, approvals, diff inspection, test failures, risks, next actions, or PR summary.
 
 The main app handles voice, project selection, text fallback, and Codex approvals. The generated developer UI lives in a separate popup-friendly canvas at `/canvas`, so it can be moved to another monitor while the main voice session stays focused.
 
@@ -47,17 +47,40 @@ flowchart LR
   Server --> Codex["Codex App Server"]
   Codex --> Workspace["Local repository"]
   Codex --> Server
-  Server --> Composer["Dev Canvas composer"]
+  Server --> Collector["Dev State Collector"]
+  Collector --> Composer["UI Composer"]
   Composer --> Canvas["/canvas popup"]
 ```
 
-## What The Canvas Shows
+## UI Composer
 
-- Task timeline
-- Approval queue summary
-- Patch review summary
-- Test result panel
-- Next action list
+The UI Composer is the core screen-generation engine. It reads:
+
+- Codex events
+- approvals
+- diffs
+- test logs
+- selected project
+- requested canvas intent
+
+It then emits a `GeneratedDevUI` tree with one primary component and secondary supporting components.
+
+Current generated component types:
+
+- `OverviewDashboard`
+- `ApprovalFocus`
+- `DiffInspector`
+- `TestFailureBoard`
+- `RiskMatrix`
+- `NextActionDecision`
+- `PRSummaryComposer`
+
+The canvas can run in automatic mode or be forced with an intent:
+
+```text
+http://localhost:8787/canvas
+http://localhost:8787/api/dev-canvas?intent=show_diff
+```
 
 ## Current Implementation
 
@@ -65,5 +88,5 @@ flowchart LR
 - Realtime tool: `codex_task`
 - Codex App Server transport: `codex app-server --listen stdio://`
 - Approval routes: `/api/codex/approvals`
-- Dev Canvas route: `/api/dev-canvas`
+- Generated UI route: `/api/dev-canvas`
 - Canvas page: `/canvas`

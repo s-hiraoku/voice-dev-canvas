@@ -9,6 +9,7 @@ import { DevCanvasStore } from "./openui/devCanvasStore.js";
 import { ProjectStore } from "./projectStore.js";
 import { mountRoutes } from "./routes/index.js";
 import { WorkspaceTools } from "./tools.js";
+import { parseCanvasIntent } from "./ui-composer/index.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -36,11 +37,12 @@ app.use(express.json({ limit: "1mb" }));
 // ---------- API routes ----------
 
 app.get("/api/dev-canvas", (_req, res) => {
+  const requestedIntent = parseCanvasIntent(_req.query.intent);
   const approvals = codexAppServer.listPendingApprovals();
   res.set("Cache-Control", "no-store");
   res.json({
     events: devCanvasStore.list(),
-    canvas: devCanvasStore.compose(approvals)
+    ui: devCanvasStore.compose(projectStore.getActiveProject(), approvals, requestedIntent)
   });
 });
 
