@@ -46,7 +46,7 @@ flowchart LR
   Realtime -->|codex_task| Server["Express bridge"]
   Server --> Codex["Codex App Server"]
   Codex --> Workspace["Local repository"]
-  Codex --> Server
+  Codex -->|events + display instructions| Server
   Server --> Collector["Dev State Collector"]
   Collector --> Composer["UI Composer"]
   Composer --> Canvas["/canvas popup"]
@@ -54,9 +54,14 @@ flowchart LR
 
 ## UI Composer
 
-The UI Composer is the core screen-generation engine. It reads:
+The UI Composer is the core screen-generation engine. Codex App Server side event handling decides whether there is something worth showing. When it decides a screen should be shown, it emits a `DisplayInstruction` such as `show_approval`, `show_diff`, or `show_tests`.
+
+The detailed decision criteria are intentionally isolated behind `requestDisplay(...)` calls and can be changed per feature later.
+
+The UI Composer reads:
 
 - Codex events
+- display instructions from Codex-side handlers
 - approvals
 - diffs
 - test logs
@@ -82,11 +87,14 @@ http://localhost:8787/canvas
 http://localhost:8787/api/dev-canvas?intent=show_diff
 ```
 
+Manual intents are for inspection and debugging. In the normal flow, the latest `DisplayInstruction` from Codex-side handling drives the primary screen.
+
 ## Current Implementation
 
 - Realtime WebRTC session route: `/api/realtime/call`
 - Realtime tool: `codex_task`
 - Codex App Server transport: `codex app-server --listen stdio://`
 - Approval routes: `/api/codex/approvals`
+- Display instruction store: `DevCanvasStore.requestDisplay(...)`
 - Generated UI route: `/api/dev-canvas`
 - Canvas page: `/canvas`

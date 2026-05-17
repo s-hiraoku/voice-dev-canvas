@@ -1,14 +1,18 @@
 import type { CodexApprovalRequest, ProjectConfig } from "../../shared/contracts.js";
 import type { DevEvent } from "../../shared/dev-events.js";
-import type { CanvasIntent, GeneratedDevUI } from "../../shared/generated-ui.js";
+import type { CanvasIntent, DisplayInstruction, GeneratedDevUI } from "../../shared/generated-ui.js";
 import { composeGeneratedDevUI } from "../ui-composer/index.js";
 
 type DevEventInput = Omit<DevEvent, "id" | "createdAt">;
+type DisplayInstructionInput = Omit<DisplayInstruction, "id" | "createdAt">;
 
 const MAX_EVENTS = 100;
+const MAX_DISPLAY_INSTRUCTIONS = 20;
 
 export class DevCanvasStore {
   private nextId = 1;
+  private nextDisplayInstructionId = 1;
+  private readonly displayInstructions: DisplayInstruction[] = [];
   private readonly events: DevEvent[] = [
     {
       id: "event-0",
@@ -33,8 +37,29 @@ export class DevCanvasStore {
     return event;
   }
 
+  requestDisplay(input: DisplayInstructionInput) {
+    const instruction: DisplayInstruction = {
+      ...input,
+      id: `display-${this.nextDisplayInstructionId++}`,
+      createdAt: new Date().toISOString()
+    };
+    this.displayInstructions.push(instruction);
+    if (this.displayInstructions.length > MAX_DISPLAY_INSTRUCTIONS) {
+      this.displayInstructions.splice(0, this.displayInstructions.length - MAX_DISPLAY_INSTRUCTIONS);
+    }
+    return instruction;
+  }
+
   list() {
     return [...this.events];
+  }
+
+  listDisplayInstructions() {
+    return [...this.displayInstructions];
+  }
+
+  latestDisplayInstruction() {
+    return this.displayInstructions.at(-1) ?? null;
   }
 
   compose(
@@ -46,6 +71,7 @@ export class DevCanvasStore {
       events: this.events,
       approvals,
       activeProject,
+      displayInstruction: this.latestDisplayInstruction(),
       requestedIntent
     });
   }

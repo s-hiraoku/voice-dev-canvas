@@ -49,6 +49,14 @@ export function mountToolRoutes(app: Express, { tools, codexAppServer, projectSt
         severity: passed ? "success" : "danger",
         metadata: { status: passed ? "passed" : "failed" }
       });
+      devCanvasStore.requestDisplay({
+        intent: "show_tests",
+        reason: passed
+          ? "The test command completed. Show the test status screen."
+          : "The test command failed. Show the test failure board.",
+        source: "tool_route",
+        metadata: { status: passed ? "passed" : "failed" }
+      });
     }
     res.status(result.ok ? 200 : 400).json(result);
   });

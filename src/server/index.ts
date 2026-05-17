@@ -42,6 +42,7 @@ app.get("/api/dev-canvas", (_req, res) => {
   res.set("Cache-Control", "no-store");
   res.json({
     events: devCanvasStore.list(),
+    displayInstructions: devCanvasStore.listDisplayInstructions(),
     ui: devCanvasStore.compose(projectStore.getActiveProject(), approvals, requestedIntent)
   });
 });

@@ -23,6 +23,15 @@ export type RiskItem = {
   detail: string;
 };
 
+export type DisplayInstruction = {
+  id: string;
+  intent: CanvasIntent;
+  reason: string;
+  source: "codex_app_server" | "tool_route" | "user_override";
+  createdAt: string;
+  metadata?: Record<string, unknown>;
+};
+
 export type GeneratedDevComponent =
   | {
       type: "OverviewDashboard";
@@ -74,8 +83,8 @@ export type GeneratedDevUI = {
   intent: CanvasIntent;
   title: string;
   spokenSummary: string;
+  displayInstruction: DisplayInstruction | null;
   primary: GeneratedDevComponent;
   secondary: GeneratedDevComponent[];
   generatedAt: string;
 };
-

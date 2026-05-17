@@ -58,6 +58,9 @@ export function CanvasApp() {
         <div>
           <p className="eyebrow">UI Composer / Generated developer UI</p>
           <h1>{ui?.title ?? "Voice Dev Canvas"}</h1>
+          {ui?.displayInstruction ? (
+            <p className="dev-canvas-display-reason">{ui.displayInstruction.reason}</p>
+          ) : null}
         </div>
         <div className="dev-canvas-header-actions">
           <time>{ui ? new Date(ui.generatedAt).toLocaleTimeString() : new Date().toLocaleTimeString()}</time>
@@ -84,4 +87,3 @@ export function CanvasApp() {
     </main>
   );
 }
-

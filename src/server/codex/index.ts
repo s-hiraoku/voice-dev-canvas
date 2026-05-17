@@ -77,6 +77,12 @@ export class CodexAppServer {
           detail: error instanceof Error ? error.message : String(error),
           severity: "danger"
         });
+        this.options.devCanvasStore?.requestDisplay({
+          intent: "show_risks",
+          reason: "Codex App Server reported a task failure. Show the risk-focused screen.",
+          source: "codex_app_server",
+          metadata: { error: error instanceof Error ? error.message : String(error) }
+        });
         throw error;
       }
       this.restartProcess();
@@ -342,6 +348,12 @@ export class CodexAppServer {
       severity: "info",
       metadata: { turnId, diff }
     });
+    this.options.devCanvasStore?.requestDisplay({
+      intent: "show_diff",
+      reason: "Codex App Server streamed a turn diff. Show the diff inspector.",
+      source: "codex_app_server",
+      metadata: { turnId }
+    });
     for (const approval of this.pendingApprovals.values()) {
       if (approval.request.kind === "file_change" && approval.turnId === turnId && !approval.request.diff) {
         approval.request.diff = diff;
@@ -402,6 +414,12 @@ export class CodexAppServer {
       severity: "info",
       metadata: { itemId, turnId, diff }
     });
+    this.options.devCanvasStore?.requestDisplay({
+      intent: "show_diff",
+      reason: "Codex App Server streamed a file-change patch. Show the diff inspector.",
+      source: "codex_app_server",
+      metadata: { itemId, turnId }
+    });
     for (const approval of this.pendingApprovals.values()) {
       if (approval.request.kind === "file_change" && approval.itemId === itemId) {
         approval.request.diff = diff;
@@ -426,6 +444,12 @@ export class CodexAppServer {
       detail: approval.request.reason ?? approval.request.command ?? "Codex requested approval.",
       severity: approval.request.kind.includes("file") ? "warning" : "info",
       metadata: { approval: approval.request }
+    });
+    this.options.devCanvasStore?.requestDisplay({
+      intent: "show_approval",
+      reason: "Codex App Server requested human approval. Show the approval-focused screen.",
+      source: "codex_app_server",
+      metadata: { approvalId: approval.request.id, kind: approval.request.kind }
     });
   }
 

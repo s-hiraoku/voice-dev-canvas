@@ -3,6 +3,7 @@ import type { ComposerInput } from "./types";
 
 export function inferIntent(input: ComposerInput): CanvasIntent {
   if (input.requestedIntent) return input.requestedIntent;
+  if (input.displayInstruction) return input.displayInstruction.intent;
   if (input.approvals.length > 0) return "show_approval";
 
   const latestTest = findLatestTestStatus(input);
@@ -47,4 +48,3 @@ export function findLatestTestStatus(input: ComposerInput) {
   if (status === "passed" || status === "failed") return status;
   return "not_run";
 }
-

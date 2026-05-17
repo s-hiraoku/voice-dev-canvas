@@ -73,7 +73,8 @@ export function composeGeneratedDevUI(input: ComposerInput): GeneratedDevUI {
     schemaVersion: 1,
     intent,
     title: titleForIntent(intent),
-    spokenSummary: latestEvent?.detail ?? "Dev Canvas is ready.",
+    spokenSummary: input.displayInstruction?.reason ?? latestEvent?.detail ?? "Dev Canvas is ready.",
+    displayInstruction: input.displayInstruction,
     primary: ranked.primary,
     secondary: ranked.secondary,
     generatedAt: new Date().toISOString()
@@ -222,4 +223,3 @@ function titleForIntent(intent: string) {
     .map((part) => `${part.charAt(0).toUpperCase()}${part.slice(1)}`)
     .join(" ");
 }
-
